@@ -7,7 +7,7 @@ App de entrenamiento para definir y ganar músculo, sin fecha de fin: las semana
 1. **Supabase, base de datos.** Crea un proyecto. En *SQL Editor* pega todo `supabase/instalar.sql` y pulsa *Run*.
 2. **Supabase, usuario.** En *Authentication > Users > Add user > Create new user* pon correo y contraseña y marca *Auto Confirm User*. En *Authentication > Sign In / Providers* desactiva *Allow new users to sign up*: así nadie más puede registrarse.
 3. **Claves.** En *Settings > API Keys* copia la clave *publishable*, y la URL del proyecto. Ponlas en `config.js`. La clave *secret* nunca va aquí.
-4. **Publicar.** En Vercel: *Add New > Project*, importa este repositorio, *Framework Preset: Other*, sin comando de build, *Deploy*. Cada cambio en `main` se publica solo.
+4. **Publicar.** En GitHub, *Settings > Pages > Deploy from a branch*, rama `main`, carpeta `/ (root)`. Con el plan gratuito el repositorio tiene que ser público; no contiene datos personales. Cada cambio en `main` se publica solo.
 
 ## Datos y permisos
 
