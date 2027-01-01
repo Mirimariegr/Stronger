@@ -25,14 +25,15 @@ input,select,textarea{font-size:16px;background:var(--bg);border:1.5px solid var
 <style>
 #entra{position:fixed;inset:0;z-index:9;overflow:auto;background:#1b1817;color:#fff;display:grid;align-content:center}#entra svg{width:100%;height:auto;margin-bottom:10px}#entra[hidden]{display:none}
 #entra form{display:grid;gap:14px;max-width:420px;width:100%;margin:auto;padding:24px 16px}#entra h1{font-size:clamp(44px,13vw,60px)}#entra label{font-weight:600}
-#entra input{margin-top:4px;color:var(--ink);border:0}#entra .btn{background:#d4142f;color:#fff;min-height:52px;font-size:17px}#entra h1+p{color:#cfc6c1;margin-top:-8px}#entra :focus-visible{outline-color:#fff}#ent-m{min-height:24px}
+#entra input{margin-top:4px;color:var(--ink);border:0}#entra .btn{background:#d4142f;color:#fff;min-height:52px;font-size:17px}#entra h1+p{color:#cfc6c1;margin-top:-8px}#entra :focus-visible{outline-color:#fff}#ent-m{min-height:24px}#entra #lver{display:flex;align-items:center;gap:10px;font-weight:400;min-height:44px;margin-block:-8px}#entra #ver{width:22px;min-height:22px;height:22px;margin:0;accent-color:#d4142f}
 </style>
-<div id="entra" hidden><form id="fent"><svg viewBox="0 0 400 140" aria-hidden="true"><rect x="0" y="66" width="400" height="8" rx="4" fill="#8d8580"/><rect x="128" y="64" width="144" height="12" rx="3" fill="#a9a19b"/><rect x="108" y="4" width="20" height="132" rx="4" fill="#d4142f"/><rect x="123" y="7" width="5" height="126" rx="2" fill="#9c0e22"/><rect x="272" y="4" width="20" height="132" rx="4" fill="#d4142f"/><rect x="287" y="7" width="5" height="126" rx="2" fill="#9c0e22"/><rect x="85" y="4" width="20" height="132" rx="4" fill="#d4142f"/><rect x="100" y="7" width="5" height="126" rx="2" fill="#9c0e22"/><rect x="295" y="4" width="20" height="132" rx="4" fill="#d4142f"/><rect x="310" y="7" width="5" height="126" rx="2" fill="#9c0e22"/><rect x="67" y="20" width="15" height="100" rx="4" fill="#f1ece6"/><rect x="77" y="23" width="5" height="94" rx="2" fill="#bdb5ae"/><rect x="318" y="20" width="15" height="100" rx="4" fill="#f1ece6"/><rect x="328" y="23" width="5" height="94" rx="2" fill="#bdb5ae"/><rect x="52" y="34" width="12" height="72" rx="4" fill="#6b625e"/><rect x="59" y="37" width="5" height="66" rx="2" fill="#4b4441"/><rect x="336" y="34" width="12" height="72" rx="4" fill="#6b625e"/><rect x="343" y="37" width="5" height="66" rx="2" fill="#4b4441"/></svg><h1>Strongest</h1><p>El más fuerte. Entra para seguir con tu plan.</p><label>Correo<input id="e-mail" type="email" autocomplete="username" required></label><label>Contraseña<input id="e-pass" type="password" autocomplete="current-password" required></label><button class="btn" id="e-btn">Entrar</button><p id="ent-m" role="alert"></p></form></div>
+<div id="entra" hidden><form id="fent"><svg viewBox="0 0 400 140" aria-hidden="true"><rect x="0" y="66" width="400" height="8" rx="4" fill="#8d8580"/><rect x="128" y="64" width="144" height="12" rx="3" fill="#a9a19b"/><rect x="108" y="4" width="20" height="132" rx="4" fill="#d4142f"/><rect x="123" y="7" width="5" height="126" rx="2" fill="#9c0e22"/><rect x="272" y="4" width="20" height="132" rx="4" fill="#d4142f"/><rect x="287" y="7" width="5" height="126" rx="2" fill="#9c0e22"/><rect x="85" y="4" width="20" height="132" rx="4" fill="#d4142f"/><rect x="100" y="7" width="5" height="126" rx="2" fill="#9c0e22"/><rect x="295" y="4" width="20" height="132" rx="4" fill="#d4142f"/><rect x="310" y="7" width="5" height="126" rx="2" fill="#9c0e22"/><rect x="67" y="20" width="15" height="100" rx="4" fill="#f1ece6"/><rect x="77" y="23" width="5" height="94" rx="2" fill="#bdb5ae"/><rect x="318" y="20" width="15" height="100" rx="4" fill="#f1ece6"/><rect x="328" y="23" width="5" height="94" rx="2" fill="#bdb5ae"/><rect x="52" y="34" width="12" height="72" rx="4" fill="#6b625e"/><rect x="59" y="37" width="5" height="66" rx="2" fill="#4b4441"/><rect x="336" y="34" width="12" height="72" rx="4" fill="#6b625e"/><rect x="343" y="37" width="5" height="66" rx="2" fill="#4b4441"/></svg><h1>Strongest</h1><p>El más fuerte. Entra para seguir con tu plan.</p><label>Correo<input id="e-mail" type="email" autocomplete="username" required></label><label>Contraseña<input id="e-pass" type="password" autocomplete="current-password" required></label><label id="lver"><input type="checkbox" id="ver">Mostrar contraseña</label><button class="btn" id="e-btn">Entrar</button><p id="ent-m" role="alert"></p></form></div>
 <style>
 header{background:var(--iron);color:#fff}
 header .in{padding-block:20px 18px}
 header h1{font-size:clamp(38px,11vw,58px)}
 #fase{margin:4px 0 16px;min-height:24px}
+#barra{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:-10px;font-size:14px;color:#d8d0cb}#barra[hidden]{display:none}#barra span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#barra button{flex:none;border:0;background:none;color:#fff;text-decoration:underline;text-underline-offset:4px;padding:0}#sal-m{font-size:15px}#sal-m:not(:empty){margin-bottom:10px}
 #fase{color:#d8d0cb}
 #esc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;height:84px;padding-inline:8px;background:linear-gradient(#a9a19b,#a9a19b) center/100% 8px no-repeat}
 #esc button{border:0;background:none;color:#fff;padding:0;height:84px;display:grid;align-items:center}
@@ -40,7 +41,7 @@ header h1{font-size:clamp(38px,11vw,58px)}
 #esc.lg span{font-size:12px;font-stretch:75%}#esc .ok span{background:#d4142f;box-shadow:inset -3px 0 #9c0e22}#esc [aria-pressed=true] span{background:#f1ece6;box-shadow:inset -3px 0 #bdb5ae;color:#1b1817;font-weight:900}
 #esc button:focus-visible{outline-color:#fff;outline-offset:-4px}
 </style>
-<header><div class="in"><h1>Strongest</h1><p id="fase"></p><div id="esc" role="group" aria-label="Semanas del plan"></div></div></header>
+<header><div class="in"><div id="barra" hidden><span id="quien2"></span><button id="sale2">Cerrar sesión</button></div><p id="sal-m" role="status"></p><h1>Strongest</h1><p id="fase"></p><div id="esc" role="group" aria-label="Semanas del plan"></div></div></header>
 
 <main class="in">
 <style>
@@ -239,19 +240,30 @@ const supaFotos=()=>{const u=uid,B=sb.storage.from('stronger-fotos');return{doc:
  get:async()=>{const{data}=await B.download(f);if(!data)return{exists:false};const img=await new Promise((ok,no)=>{const l=new FileReader();l.onload=()=>ok(l.result);l.onerror=no;l.readAsDataURL(data)});return{exists:true,data:()=>({img})}},
  set:async({img})=>{const b=Uint8Array.from(atob(img.split(',')[1]),c=>c.charCodeAt(0));mal(await B.upload(f,new Blob([b],{type:'image/jpeg'}),{contentType:'image/jpeg',upsert:true}))},
  delete:async()=>{mal(await B.remove([f]))}}}}};
-function dentro(ses){if(uid===ses.user.id)return;uid=ses.user.id;KEY='bombero-v1-'+uid;col=null;FC=null;idb=undefined;pend.clear();leeLocal();$('entra').hidden=true;$('cuenta').hidden=false;$('quien').textContent='Has entrado como '+(ses.user.email||'');elige();todo();ruta();nube()}
-function fuera(){uid=null;col=null;FC=null;idb=undefined;pend.clear();clearTimeout(tm);items={};fa=fb=null;for(const i of['ia','ib','ses','lmed','hist','marcas','quien'])$(i).replaceChildren();para();$('entra').hidden=false}
+function dentro(ses){if(uid===ses.user.id)return;uid=ses.user.id;KEY='bombero-v1-'+uid;col=null;FC=null;idb=undefined;pend.clear();leeLocal();$('entra').hidden=true;$('cuenta').hidden=$('barra').hidden=false;$('quien').textContent='Has entrado como '+(ses.user.email||'');$('quien2').textContent=ses.user.email||'';$('ent-m').textContent='';elige();todo();ruta();nube()}
+function fuera(){uid=null;col=null;FC=null;idb=undefined;pend.clear();clearTimeout(tm);items={};fa=fb=null;for(const i of['ia','ib','ses','lmed','hist','marcas','quien','quien2'])$(i).replaceChildren();para();$('entra').hidden=false}
 function arranca(){fuera();const c=window.SUPA,m=t=>$('ent-m').textContent=t;
  if(!c.url||!c.key){m('Falta conectar Supabase: rellena config.js con la URL y la clave del proyecto.');$('e-btn').disabled=true;return}
  const sc=document.createElement('script');sc.src='vendor/supabase.js';sc.onerror=()=>m('No se pudo cargar la app. Revisa la conexión y recarga.');sc.onload=()=>{
-  sb=supabase.createClient(c.url,c.key);sb.auth.onAuthStateChange((ev,ses)=>setTimeout(()=>ses?dentro(ses):fuera(),0))};document.head.append(sc);
+  // Sesión propia: otras apps en la misma dirección (github.io) usan la clave por defecto y compartirían usuario
+  sb=supabase.createClient(c.url,c.key,{auth:{storageKey:SES}});sb.auth.onAuthStateChange((ev,ses)=>setTimeout(()=>ses?dentro(ses):fuera(),0))};document.head.append(sc);
  $('fent').onsubmit=async e=>{e.preventDefault();if(!sb)return;const b=$('e-btn');b.disabled=true;m('Entrando…');
-  try{const{error}=await sb.auth.signInWithPassword({email:$('e-mail').value.trim(),password:$('e-pass').value});m(!error?'':error.code==='invalid_credentials'?'Correo o contraseña incorrectos.':error.status===429?'Demasiados intentos. Espera unos minutos.':'No se pudo entrar. Revisa la conexión e inténtalo de nuevo.')}catch(x){m('No se pudo entrar. Revisa la conexión e inténtalo de nuevo.')}
-  $('e-pass').value='';b.disabled=false};
- let seg=false;$('sale').onclick=async()=>{clearTimeout(tm);await flush();await subeFotos();const falta=pend.size||Object.entries(items).some(([k,v])=>k[0]==='p'&&!v.del&&!v.c);
-  if(falta&&!seg){seg=true;$('cu-m').textContent='Hay cambios sin subir por falta de conexión. Si sales ahora se pierden. Pulsa otra vez para salir igualmente.';return}
-  seg=false;const k=KEY,d='bombero-fotos-'+uid;try{(await abre()).close()}catch(e){}await sb.auth.signOut({scope:'local'});try{localStorage.removeItem(k);indexedDB.deleteDatabase(d)}catch(e){}$('cu-m').textContent=''};
+  const MSG={invalid_credentials:'Correo o contraseña incorrectos.',email_not_confirmed:'Esa cuenta está sin confirmar. Hay que confirmarla en Supabase.',user_banned:'Esa cuenta está bloqueada.'};
+  try{const{error}=await plazo(sb.auth.signInWithPassword({email:$('e-mail').value.trim().toLowerCase(),password:$('e-pass').value}),15000);m(!error?'':MSG[error.code]||(error.status===429?'Demasiados intentos. Espera unos minutos.':'No se pudo entrar'+(error.code?' ('+error.code+')':'')+'. Revisa la conexión e inténtalo de nuevo.'));if(!error){$('e-pass').value='';$('ver').checked=false;$('e-pass').type='password'}}catch(x){m('No hay respuesta. Revisa la conexión, recarga la página e inténtalo de nuevo.')}
+  b.disabled=false};
+ $('ver').onchange=e=>$('e-pass').type=e.target.checked?'text':'password';
+ let seg=false;const sale=async()=>{const di=t=>{$('sal-m').textContent=t;$('cu-m').textContent=t};di('Cerrando sesión…');clearTimeout(tm);
+  try{await plazo((async()=>{await flush();await subeFotos()})(),6000)}catch(e){}
+  const falta=pend.size||Object.entries(items).some(([k,v])=>k[0]==='p'&&!v.del&&!v.c);
+  if(falta&&!seg){seg=true;di('Hay cambios sin subir por falta de conexión. Si sales ahora se pierden. Pulsa otra vez para salir igualmente.');return}
+  seg=false;const k=KEY,d='bombero-fotos-'+uid;
+  try{(await plazo(abre(),1000)).close()}catch(e){}
+  try{await plazo(sb.auth.signOut({scope:'local'}),4000)}catch(e){}
+  try{localStorage.removeItem(SES);localStorage.removeItem(k);indexedDB.deleteDatabase(d)}catch(e){}
+  di('');fuera()};
+ $('sale').onclick=$('sale2').onclick=sale;
  $('fclave').onsubmit=async e=>{e.preventDefault();const{error}=await sb.auth.updateUser({password:$('n-pass').value});$('n-pass').value='';$('cu-m').textContent=error?'No se pudo cambiar. Usa una contraseña más larga y distinta de la actual; si sigue fallando, cierra sesión y vuelve a entrar.':'Contraseña cambiada.'}}
+const SES='strongest-sesion',plazo=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('plazo')),ms))]);
 let conecta=false;
 async function nube(){if(col||conecta)return;conecta=true;try{let c,fc;if(WEB){if(!sb||!uid)return;c=supaCol();fc=supaFotos()}else{if(!window.claude?.use)return;const[db,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!u)return;const id=await u.id();if(!id)return;c=db.collection('data/users/'+id);fc=db.doc('data/users/'+id+'/fotos').collection('img')}
   const yo=uid,s=await c.get();if(uid!==yo)return;if(s.metadata?.fromCache&&!s.docs.length)return;const rem={};s.docs.forEach(d=>rem[d.id]=d.data());const R=limpio(rem);let ch=false;
