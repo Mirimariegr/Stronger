@@ -1,11 +1,11 @@
 # Cuerpo de bombero
 
-App de entrenamiento para definir y ganar músculo, sin fecha de fin: ciclos de 12 semanas que se encadenan. Un solo archivo, `index.html`, sin compilación ni dependencias (solo las tipografías de Google Fonts).
+App de entrenamiento para definir y ganar músculo, sin fecha de fin: las semanas siguen contando (13, 14, 15...) y cada 12 sube la carga. Un solo archivo, `index.html`, sin compilación ni dependencias (solo las tipografías de Google Fonts).
 
 ## Qué hace
 
 - Calcula los pesos a partir de las marcas y registra series, con cronómetro de descanso.
-- Al cerrar un ciclo actualiza las marcas, renueva accesorios y deja elegir objetivo: definir, ganar músculo o mantener.
+- Cada 12 semanas mide la fuerza, sube las marcas, renueva accesorios y deja elegir objetivo: definir, ganar músculo o mantener.
 - Guarda peso, cintura y fotos (frente, perfil, espalda) para comparar antes y ahora.
 
 ## Datos
