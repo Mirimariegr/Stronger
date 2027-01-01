@@ -1,4 +1,4 @@
-# Cuerpo de bombero
+# Strongest
 
 App de entrenamiento para definir y ganar músculo, sin fecha de fin: las semanas siguen contando (13, 14, 15...) y cada 12 sube la carga. Web estática, sin compilación. Login, base de datos y fotos en Supabase.
 

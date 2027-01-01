@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cuerpo de bombero</title>
-<meta name="claude:search" content="App de entrenamiento en español para definir y ganar músculo sin fecha de fin: semanas que siguen contando y carga que va subiendo, con pesos calculados, registro de series, cronómetro de descanso, medidas, fotos de progreso para comparar antes y ahora, e historial. Cabecera roja con una escalera de 12 semanas. Rutina de gimnasio, workout tracker, gym log.">
+<title>Strongest</title>
+<meta name="claude:search" content="App de entrenamiento en español para definir y ganar músculo sin fecha de fin: semanas que siguen contando y carga que va subiendo, con pesos calculados, registro de series, cronómetro de descanso, medidas, fotos de progreso para comparar antes y ahora, e historial. Cabecera negra con una barra de discos rojos, uno por semana. Rutina de gimnasio, workout tracker, gym log.">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#181211);--ink:light-dark(#1a1413,#f6efed);--mut:light-dark(#655a57,#b9aba7);--line:light-dark(#dfd7d5,#3d3230);--soft:light-dark(#f5f0ef,#251c1a);--red:light-dark(#c4122d,#a50f26);--redt:light-dark(#b50f28,#ff8b94);--hi:#dcf21e}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131010);--ink:light-dark(#1a1413,#f6efed);--mut:light-dark(#655a57,#b9aba7);--line:light-dark(#dfd7d5,#3d3230);--soft:light-dark(#f5f0ef,#251c1a);--red:light-dark(#c4122d,#a50f26);--redt:light-dark(#b50f28,#ff8b94);--hi:#f1ece6;--iron:light-dark(#1b1817,#262120)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Saira,system-ui,sans-serif;overflow-x:clip;padding-bottom:150px}
-h1,h2,h3,.big{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
-h2{font-size:34px}h3{font-size:23px}p{margin:0;max-width:68ch}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:150px}
+h1,h2,h3,.big{font-family:Archivo,"Arial Black",sans-serif;font-weight:850;font-stretch:112%;letter-spacing:-.02em;line-height:1.08;margin:0}h1{font-weight:900;font-stretch:125%}
+h2{font-size:29px}h3{font-size:19px}p{margin:0;max-width:68ch}
 .in{max-width:860px;margin:auto;padding-inline:16px}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
 input,select,textarea{font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:6px;min-height:44px;width:100%;padding:6px 8px}
@@ -23,40 +23,41 @@ input,select,textarea{font-size:16px;background:var(--bg);border:1.5px solid var
 </style></head><body>
 
 <style>
-#entra{position:fixed;inset:0;z-index:9;overflow:auto;background:var(--red);color:#fff;display:grid;align-content:center}#entra[hidden]{display:none}
-#entra form{display:grid;gap:14px;max-width:420px;width:100%;margin:auto;padding:24px 16px}#entra h1{font-size:44px}#entra label{font-weight:600}
-#entra input{margin-top:4px;color:var(--ink);border:0}#entra .btn{background:var(--hi);color:#1a1413;min-height:50px}#entra :focus-visible{outline-color:#fff}#ent-m{min-height:24px}
+#entra{position:fixed;inset:0;z-index:9;overflow:auto;background:#1b1817;color:#fff;display:grid;align-content:center}#entra svg{width:100%;height:auto;margin-bottom:10px}#entra[hidden]{display:none}
+#entra form{display:grid;gap:14px;max-width:420px;width:100%;margin:auto;padding:24px 16px}#entra h1{font-size:clamp(44px,13vw,60px)}#entra label{font-weight:600}
+#entra input{margin-top:4px;color:var(--ink);border:0}#entra .btn{background:#d4142f;color:#fff;min-height:52px;font-size:17px}#entra h1+p{color:#cfc6c1;margin-top:-8px}#entra :focus-visible{outline-color:#fff}#ent-m{min-height:24px}
 </style>
-<div id="entra" hidden><form id="fent"><h1>Cuerpo de bombero</h1><p>Entra con tu cuenta para ver tu plan y tu progreso.</p><label>Correo<input id="e-mail" type="email" autocomplete="username" required></label><label>Contraseña<input id="e-pass" type="password" autocomplete="current-password" required></label><button class="btn" id="e-btn">Entrar</button><p id="ent-m" role="alert"></p></form></div>
+<div id="entra" hidden><form id="fent"><svg viewBox="0 0 400 140" aria-hidden="true"><rect x="0" y="66" width="400" height="8" rx="4" fill="#8d8580"/><rect x="128" y="64" width="144" height="12" rx="3" fill="#a9a19b"/><rect x="108" y="4" width="20" height="132" rx="4" fill="#d4142f"/><rect x="123" y="7" width="5" height="126" rx="2" fill="#9c0e22"/><rect x="272" y="4" width="20" height="132" rx="4" fill="#d4142f"/><rect x="287" y="7" width="5" height="126" rx="2" fill="#9c0e22"/><rect x="85" y="4" width="20" height="132" rx="4" fill="#d4142f"/><rect x="100" y="7" width="5" height="126" rx="2" fill="#9c0e22"/><rect x="295" y="4" width="20" height="132" rx="4" fill="#d4142f"/><rect x="310" y="7" width="5" height="126" rx="2" fill="#9c0e22"/><rect x="67" y="20" width="15" height="100" rx="4" fill="#f1ece6"/><rect x="77" y="23" width="5" height="94" rx="2" fill="#bdb5ae"/><rect x="318" y="20" width="15" height="100" rx="4" fill="#f1ece6"/><rect x="328" y="23" width="5" height="94" rx="2" fill="#bdb5ae"/><rect x="52" y="34" width="12" height="72" rx="4" fill="#6b625e"/><rect x="59" y="37" width="5" height="66" rx="2" fill="#4b4441"/><rect x="336" y="34" width="12" height="72" rx="4" fill="#6b625e"/><rect x="343" y="37" width="5" height="66" rx="2" fill="#4b4441"/></svg><h1>Strongest</h1><p>El más fuerte. Entra para seguir con tu plan.</p><label>Correo<input id="e-mail" type="email" autocomplete="username" required></label><label>Contraseña<input id="e-pass" type="password" autocomplete="current-password" required></label><button class="btn" id="e-btn">Entrar</button><p id="ent-m" role="alert"></p></form></div>
 <style>
-header{background:var(--red);color:#fff}
+header{background:var(--iron);color:#fff}
 header .in{padding-block:20px 18px}
-h1{font-size:clamp(34px,9vw,50px)}
+header h1{font-size:clamp(38px,11vw,58px)}
 #fase{margin:4px 0 16px;min-height:24px}
-#esc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-block:6px solid #e9e5e3}
-#esc button{border:0;border-inline:2px solid #e9e5e3;background:none;color:#fff;padding:0;min-height:48px;font:800 20px "Saira Condensed",sans-serif}
-#esc.lg button{font-size:15px}#esc .ok{background:#e9e5e3;color:#8d0c20}#esc [aria-pressed=true]{background:var(--hi);color:#1a1413}
-.ref{height:20px;background:linear-gradient(var(--hi) 0 28%,#d3d3d1 28% 72%,var(--hi) 72%)}
+#fase{color:#d8d0cb}
+#esc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;height:84px;padding-inline:8px;background:linear-gradient(#a9a19b,#a9a19b) center/100% 8px no-repeat}
+#esc button{border:0;background:none;color:#fff;padding:0;height:84px;display:grid;align-items:center}
+#esc span{display:grid;place-items:center;border-radius:4px;background:#5a514d;box-shadow:inset -3px 0 #453d3a;font:700 14px Archivo,sans-serif;font-stretch:88%}
+#esc.lg span{font-size:12px;font-stretch:75%}#esc .ok span{background:#d4142f;box-shadow:inset -3px 0 #9c0e22}#esc [aria-pressed=true] span{background:#f1ece6;box-shadow:inset -3px 0 #bdb5ae;color:#1b1817;font-weight:900}
 #esc button:focus-visible{outline-color:#fff;outline-offset:-4px}
 </style>
-<header><div class="in"><h1>Cuerpo de bombero</h1><p id="fase"></p><div id="esc" role="group" aria-label="Semanas del plan"></div></div><div class="ref"></div></header>
+<header><div class="in"><h1>Strongest</h1><p id="fase"></p><div id="esc" role="group" aria-label="Semanas del plan"></div></div></header>
 
 <main class="in">
 <style>
 #dias{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-#dias button{flex:1 1 auto;min-width:max-content;border:0;border-radius:6px;background:var(--soft);font:600 19px "Saira Condensed","Arial Narrow",sans-serif;padding:6px 9px}
+#dias button{flex:1 1 auto;min-width:max-content;border:0;border-radius:6px;background:var(--soft);font-weight:700;font-stretch:88%;font-size:15px;padding:6px 10px}
 #dias [aria-pressed=true]{background:var(--ink);color:var(--bg)}#dias .ok::after{content:" ✓"}
-#aviso{background:var(--hi);color:#1a1413;padding:12px 14px;border-radius:6px;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-#aviso[hidden]{display:none}#aviso button{background:#1a1413;color:#fff;border:0;border-radius:6px;padding:8px 14px}
+#aviso{background:var(--iron);color:#fff;padding:12px 14px;border-radius:6px;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+#aviso[hidden]{display:none}#aviso button{background:#d4142f;color:#fff;font-weight:600;border:0;border-radius:6px;padding:8px 14px}
 .caja[hidden]{display:none}#aviso span{flex:1 1 220px}
 .ej{border-top:1.5px solid var(--line);padding-block:18px}.ej .meta{font-weight:600;color:var(--redt);margin-top:3px}
 .ej .cal{margin-top:6px}
 .fila{display:grid;grid-template-columns:26px minmax(0,1fr) minmax(0,1fr) 56px;gap:8px;align-items:center;margin-top:8px}
-.fila b{font:800 20px "Saira Condensed",sans-serif;text-align:center}.fila input{text-align:center;font-weight:600}
+.fila b{font-weight:850;font-size:17px;text-align:center}.fila input{text-align:center;font-weight:600}
 .fila small{text-align:center;font-size:13px;color:var(--mut)}
 .chk{border:1.5px solid var(--line);background:none;border-radius:6px;font-weight:600;font-size:20px;color:transparent}
-.chk[aria-pressed=true]{background:var(--hi);border-color:var(--hi);color:#1a1413}
-.rondas{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.rondas .chk{flex:1 1 80px;color:var(--ink);font-size:16px}.rondas .chk[aria-pressed=true]{color:#1a1413}
+.chk[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.rondas{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.rondas .chk{flex:1 1 80px;color:var(--ink);font-size:16px}.rondas .chk[aria-pressed=true]{color:#fff}
 details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px}
 details p+p{margin-top:8px}.ej ol{margin:10px 0 0;padding-left:22px}
 #fin{border-top:1.5px solid var(--line);padding-top:18px;display:grid;gap:12px}
@@ -72,7 +73,7 @@ details p+p{margin-top:8px}.ej ol{margin:10px 0 0;padding-left:22px}
 #foco{display:grid;gap:8px}#foco button{text-align:left;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);padding:10px 12px}#foco small{display:block;color:var(--mut);font-size:14px}#foco [aria-pressed=true]{border-color:var(--redt);box-shadow:inset 0 0 0 1.5px var(--redt)}
 .fases{display:grid;gap:18px;margin:18px 0 32px}.fases>div{background:var(--soft);padding:16px;border-radius:6px}
 .sem{display:grid;grid-template-columns:44px minmax(0,1fr) 72px;gap:10px;align-items:center;margin-top:8px;font-size:15px}
-.bar{height:26px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red);color:#fff;font:600 14px/26px Saira,sans-serif;padding-left:8px}
+.bar{height:26px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red);color:#fff;font:700 14px/26px Archivo,sans-serif;padding-left:8px}
 .bar.d i{background:#655a57}.sem b{text-align:right}
 .seg{display:flex;gap:8px;margin:12px 0 18px}.seg button{flex:1;border:0;border-radius:6px;background:var(--soft);font-weight:600}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .pd{border-top:1.5px solid var(--line);padding-block:14px}.pd p{margin-top:4px}
@@ -123,13 +124,13 @@ details p+p{margin-top:8px}.ej ol{margin:10px 0 0;padding-left:22px}
 </main>
 
 <style>
-nav{position:fixed;inset:auto 0 0;background:var(--ink);padding-bottom:env(safe-area-inset-bottom,0px);z-index:3}
+nav{position:fixed;inset:auto 0 0;background:var(--iron);padding-bottom:env(safe-area-inset-bottom,0px);z-index:3}
 nav div{max-width:860px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-nav a{color:var(--bg);text-decoration:none;text-align:center;padding:16px 2px;font-weight:600;font-size:14px;border-top:5px solid transparent}
-nav a[aria-current]{border-color:var(--red)}
-#crono{position:fixed;inset:auto 0 calc(61px + env(safe-area-inset-bottom,0px));background:var(--hi);color:#1a1413;z-index:2}
+nav a{color:#d8d0cb;text-decoration:none;text-align:center;padding:16px 2px;font-weight:600;font-size:14px;border-top:5px solid transparent}
+nav a[aria-current]{border-color:#d4142f;color:#fff}
+#crono{position:fixed;inset:auto 0 calc(56px + env(safe-area-inset-bottom,0px));background:var(--red);color:#fff;z-index:2}
 #crono[hidden]{display:none}#crono .in{display:flex;align-items:center;gap:8px;padding-block:6px}#crono .big{font-size:32px;flex:1;font-variant-numeric:tabular-nums}
-#crono button{border:0;background:#1a1413;color:#fff;border-radius:6px;padding:6px 14px;font-weight:600}
+#crono button{border:0;background:#1b1817;color:#fff;border-radius:6px;padding:6px 14px;font-weight:600}
 </style>
 <div id="crono" hidden><div class="in"><span class="big" id="ct"></span><button id="c30">+30 s</button><button id="cx">Quitar</button></div></div>
 <nav aria-label="Secciones"><div><a href="#hoy">Entrenar</a><a href="#plan">Plan</a><a href="#progreso">Progreso</a><a href="#consejos">Consejos</a></div></nav>
@@ -281,7 +282,7 @@ function meta(x,i){const[,r,p]=SEM[W-1];if(x.main){if(W===12&&i===3)return{k:car
 
 /* ---------- entrenar ---------- */
 function cab(){const b=Math.floor((W-1)/4);$('fase').textContent='Semana '+abs(W)+', '+FOCO[foco()][0].toLowerCase()+': '+FASE[b][0].toLowerCase()+(W===12?', toca medir la fuerza':suave(W)?', semana suave':'');
- $('esc').innerHTML=SEM.map((_,i)=>`<button data-w="${i+1}" aria-pressed="${i+1===W}" aria-label="Semana ${abs(i+1)}" class="${orden().every(d=>hecha(i+1,d))?'ok':''}">${abs(i+1)}</button>`).join('');$('esc').classList.toggle('lg',abs(12)>99);
+ $('esc').innerHTML=SEM.map((_,i)=>`<button data-w="${i+1}" aria-pressed="${i+1===W}" aria-label="Semana ${abs(i+1)}" class="${orden().every(d=>hecha(i+1,d))?'ok':''}"><span style="height:${34+Math.round((SEM[i][2]-60)*1.66)}px">${abs(i+1)}</span></button>`).join('');$('esc').classList.toggle('lg',abs(12)>99);
  $('dias').innerHTML=orden().map(d=>`<button data-d="${d}" aria-pressed="${d===D}" class="${hecha(W,d)?'ok':''}">${DIAS[d].c}</button>`).join('')}
 function ej(x){const S=ses().s?.[x.id]||{},n=series(x,W),[,r,p]=SEM[W-1];let m,cuerpo;
  const box=(i,t)=>`<button class="chk" data-x="${x.id}" data-i="${i}" aria-pressed="${!!S[i]?.d}">${t}</button>`;
@@ -405,10 +406,10 @@ $('copia').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.string
 $('rest').onclick=()=>{try{const o=limpio(JSON.parse($('rest-o').value));if(!Object.keys(o).length)throw 0;for(const k in o){const{t,...r}=o[k];put(k,r)}$('rest-o').value='';elige();todo();$('cm').textContent='Copia restaurada.'}catch(e){$('cm').textContent='Ese texto no es una copia válida.'}};
 
 /* ---------- navegación ---------- */
-function ruta(){let v=location.hash.slice(1);if(!$('v-'+v))v='hoy';for(const x of['hoy','plan','progreso','consejos'])$('v-'+x).hidden=x!==v;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+function ruta(){let v=location.hash.slice(1);if(v==='plan')ciclos();if(!$('v-'+v))v='hoy';for(const x of['hoy','plan','progreso','consejos'])$('v-'+x).hidden=x!==v;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
 addEventListener('hashchange',ruta);
 function todo(){pinta();plan();ciclos();galeria();marcas();medidas();graf()}
-if(WEB)arranca();else{elige();todo();ruta();nube()}
+if(WEB){document.head.insertAdjacentHTML('beforeend','<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Strongest"><meta name="theme-color" content="#1b1817">');arranca()}else{elige();todo();ruta();nube()}
 }
 </script>
 </body></html>

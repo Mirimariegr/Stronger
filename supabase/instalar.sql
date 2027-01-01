@@ -1,4 +1,4 @@
--- Cuerpo de bombero: tabla, permisos y fotos.
+-- Strongest: tabla, permisos y fotos.
 -- Todo lleva el prefijo "stronger" para poder convivir con otra app en el mismo proyecto.
 -- Pegar entero en Supabase > SQL Editor > Run. Se puede ejecutar más de una vez.
 
