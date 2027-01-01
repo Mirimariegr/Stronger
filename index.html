@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cuerpo de bombero</title>
 <meta name="claude:search" content="App de entrenamiento en español para definir y ganar músculo sin fecha de fin: semanas que siguen contando y carga que va subiendo, con pesos calculados, registro de series, cronómetro de descanso, medidas, fotos de progreso para comparar antes y ahora, e historial. Cabecera roja con una escalera de 12 semanas. Rutina de gimnasio, workout tracker, gym log.">
+<meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#181211);--ink:light-dark(#1a1413,#f6efed);--mut:light-dark(#655a57,#b9aba7);--line:light-dark(#dfd7d5,#3d3230);--soft:light-dark(#f5f0ef,#251c1a);--red:light-dark(#c4122d,#a50f26);--redt:light-dark(#b50f28,#ff8b94);--hi:#dcf21e}
@@ -21,6 +22,12 @@ input,select,textarea{font-size:16px;background:var(--bg);border:1.5px solid var
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
+<style>
+#entra{position:fixed;inset:0;z-index:9;overflow:auto;background:var(--red);color:#fff;display:grid;align-content:center}#entra[hidden]{display:none}
+#entra form{display:grid;gap:14px;max-width:420px;width:100%;margin:auto;padding:24px 16px}#entra h1{font-size:44px}#entra label{font-weight:600}
+#entra input{margin-top:4px;color:var(--ink);border:0}#entra .btn{background:var(--hi);color:#1a1413;min-height:50px}#entra :focus-visible{outline-color:#fff}#ent-m{min-height:24px}
+</style>
+<div id="entra" hidden><form id="fent"><h1>Cuerpo de bombero</h1><p>Entra con tu cuenta para ver tu plan y tu progreso.</p><label>Correo<input id="e-mail" type="email" autocomplete="username" required></label><label>Contraseña<input id="e-pass" type="password" autocomplete="current-password" required></label><button class="btn" id="e-btn">Entrar</button><p id="ent-m" role="alert"></p></form></div>
 <style>
 header{background:var(--red);color:#fff}
 header .in{padding-block:20px 18px}
@@ -100,6 +107,7 @@ details p+p{margin-top:8px}.ej ol{margin:10px 0 0;padding-left:22px}
 <div id="comp" hidden><div class="dos"><div><label for="fa-o">Antes</label><select id="fa-o"></select><div class="im" id="ia"></div></div><div><label for="fb-o">Ahora</label><select id="fb-o"></select><div class="im" id="ib"></div></div></div><button class="btn alt" id="fborra" style="margin-top:10px">Borrar la foto de la derecha</button></div>
 <div class="med"><label>Fecha, si no es de hoy<input type="date" id="ffecha"></label><label class="btn" id="fbtn">Añadir foto<input type="file" id="foto" accept="image/*"></label></div><p class="mut" id="fm" role="status"></p><p class="mut">Las fotos se guardan reducidas y en tu espacio privado. No entran en la copia de texto de más abajo.</p></div>
 <div class="blq"><h2>Etapas anteriores</h2><div id="hist" style="margin-top:12px"></div></div>
+<div class="blq" id="cuenta" hidden><h2>Tu cuenta</h2><p id="quien" style="margin:8px 0 12px"></p><button class="btn alt" id="sale">Cerrar sesión</button><details><summary>Cambiar contraseña</summary><form id="fclave" style="display:grid;gap:8px"><label>Contraseña nueva (mínimo 10 caracteres)<input id="n-pass" type="password" autocomplete="new-password" minlength="10" required></label><button class="btn alt">Guardar contraseña</button></form></details><p class="mut" id="cu-m" role="status"></p></div>
 <div class="blq"><h2>Copia de seguridad</h2><p id="nube" style="margin:8px 0 12px">Los datos se guardan en este móvil.</p><button class="btn alt" id="copia">Copiar mis datos</button>
 <details><summary>Restaurar una copia</summary><textarea id="rest-o" rows="3" aria-label="Pega aquí la copia"></textarea><button class="btn alt" id="rest" style="margin-top:8px">Restaurar</button></details><p class="mut" id="cm" role="status"></p></div></section>
 
@@ -126,6 +134,7 @@ nav a[aria-current]{border-color:var(--red)}
 <div id="crono" hidden><div class="in"><span class="big" id="ct"></span><button id="c30">+30 s</button><button id="cx">Quitar</button></div></div>
 <nav aria-label="Secciones"><div><a href="#hoy">Entrenar</a><a href="#plan">Plan</a><a href="#progreso">Progreso</a><a href="#consejos">Consejos</a></div></nav>
 
+<script src="config.js"></script>
 <script src="marcas.js"></script>
 <script>
 {
@@ -203,9 +212,12 @@ const dia=d=>({...DIAS[d],e:DIAS[d].e.filter(x=>!x.z2||foco()!=='musculo'||d===1
 const esBox=x=>x.z2;
 
 /* ---------- datos ---------- */
-const KEY='bombero-v1';let items={};
+// Con config.js la app funciona como web con Supabase; sin él, como artifact de Claude.
+const WEB=!!window.SUPA,CTA=WEB?'en tu cuenta.':'en tu cuenta de Claude.';
+let KEY='bombero-v1',items={},uid=null,sb=null;
 const limpio=o=>{const r={};if(o&&typeof o==='object')for(const k in o)if(/^(state|c\d+w\d+d\d|m\d{4}-\d\d-\d\d|p\d+)$/.test(k)&&o[k]&&typeof o[k]==='object')r[k]={...o[k],t:+o[k].t||0};return r};
-try{items=limpio(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const leeLocal=()=>{items={};try{items=limpio(JSON.parse(localStorage.getItem(KEY)))}catch(e){}};
+if(!WEB)leeLocal();
 const def={t:0,dias:5,foco:'definir',ciclo:1,hist:[],bw:85,alt:null,ej:true,mk:Object.fromEntries(Object.entries(LEV).map(([k,v])=>[k,[v[1],v[2]]]))};
 Object.assign(def,window.MARCAS||{});
 const st=()=>{const s=items.state||{};return{...def,...s,mk:{...def.mk,...(s.mk||{})}}};
@@ -214,16 +226,38 @@ const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){$(
 function put(id,o){items[id]={...o,t:Date.now()};local();pend.add(id);clearTimeout(tm);tm=setTimeout(flush,900)}
 async function flush(){if(!col||busy)return;busy=true;
  try{for(const id of[...pend]){const t=items[id].t;await col.doc(id).set(JSON.parse(JSON.stringify(items[id])));if(items[id].t===t)pend.delete(id)}
-  $('nube').textContent='Guardado en este móvil y en tu cuenta de Claude.'}
+  $('nube').textContent='Guardado en este móvil y '+CTA}
  catch(e){$('nube').textContent='Guardado en este móvil. Ahora mismo no se puede guardar en la cuenta; haz una copia de vez en cuando.'}
  busy=false;if(pend.size){clearTimeout(tm);tm=setTimeout(flush,20000)}}
+/* ---------- Supabase: misma forma que la base de datos de Claude ---------- */
+const mal=x=>{if(x.error)throw x.error;return x.data};
+const supaCol=()=>{const u=uid;return{
+ doc:id=>({set:async d=>{mal(await sb.from('registros').upsert({user_id:u,id,datos:d,t:d.t}))}}),
+ get:async()=>{const docs=[];for(let i=0;;i+=1000){const a=mal(await sb.from('registros').select('id,datos').order('id').range(i,i+999));a.forEach(q=>docs.push({id:q.id,data:()=>q.datos}));if(a.length<1000)return{docs}}}}};
+const supaFotos=()=>{const u=uid,B=sb.storage.from('fotos');return{doc:k=>{const f=u+'/'+k+'.jpg';return{
+ get:async()=>{const{data}=await B.download(f);if(!data)return{exists:false};const img=await new Promise((ok,no)=>{const l=new FileReader();l.onload=()=>ok(l.result);l.onerror=no;l.readAsDataURL(data)});return{exists:true,data:()=>({img})}},
+ set:async({img})=>{const b=Uint8Array.from(atob(img.split(',')[1]),c=>c.charCodeAt(0));mal(await B.upload(f,new Blob([b],{type:'image/jpeg'}),{contentType:'image/jpeg',upsert:true}))},
+ delete:async()=>{mal(await B.remove([f]))}}}}};
+function dentro(ses){if(uid===ses.user.id)return;uid=ses.user.id;KEY='bombero-v1-'+uid;col=null;FC=null;idb=undefined;pend.clear();leeLocal();$('entra').hidden=true;$('cuenta').hidden=false;$('quien').textContent='Has entrado como '+(ses.user.email||'');elige();todo();ruta();nube()}
+function fuera(){uid=null;col=null;FC=null;idb=undefined;pend.clear();clearTimeout(tm);items={};fa=fb=null;for(const i of['ia','ib','ses','lmed','hist','marcas','quien'])$(i).replaceChildren();para();$('entra').hidden=false}
+function arranca(){fuera();const c=window.SUPA,m=t=>$('ent-m').textContent=t;
+ if(!c.url||!c.key){m('Falta conectar Supabase: rellena config.js con la URL y la clave del proyecto.');$('e-btn').disabled=true;return}
+ const sc=document.createElement('script');sc.src='vendor/supabase.js';sc.onerror=()=>m('No se pudo cargar la app. Revisa la conexión y recarga.');sc.onload=()=>{
+  sb=supabase.createClient(c.url,c.key);sb.auth.onAuthStateChange((ev,ses)=>setTimeout(()=>ses?dentro(ses):fuera(),0))};document.head.append(sc);
+ $('fent').onsubmit=async e=>{e.preventDefault();if(!sb)return;const b=$('e-btn');b.disabled=true;m('Entrando…');
+  try{const{error}=await sb.auth.signInWithPassword({email:$('e-mail').value.trim(),password:$('e-pass').value});m(!error?'':error.code==='invalid_credentials'?'Correo o contraseña incorrectos.':error.status===429?'Demasiados intentos. Espera unos minutos.':'No se pudo entrar. Revisa la conexión e inténtalo de nuevo.')}catch(x){m('No se pudo entrar. Revisa la conexión e inténtalo de nuevo.')}
+  $('e-pass').value='';b.disabled=false};
+ let seg=false;$('sale').onclick=async()=>{clearTimeout(tm);await flush();await subeFotos();const falta=pend.size||Object.entries(items).some(([k,v])=>k[0]==='p'&&!v.del&&!v.c);
+  if(falta&&!seg){seg=true;$('cu-m').textContent='Hay cambios sin subir por falta de conexión. Si sales ahora se pierden. Pulsa otra vez para salir igualmente.';return}
+  seg=false;const k=KEY,d='bombero-fotos-'+uid;try{(await abre()).close()}catch(e){}await sb.auth.signOut({scope:'local'});try{localStorage.removeItem(k);indexedDB.deleteDatabase(d)}catch(e){}$('cu-m').textContent=''};
+ $('fclave').onsubmit=async e=>{e.preventDefault();const{error}=await sb.auth.updateUser({password:$('n-pass').value});$('n-pass').value='';$('cu-m').textContent=error?'No se pudo cambiar. Usa una contraseña más larga y distinta de la actual; si sigue fallando, cierra sesión y vuelve a entrar.':'Contraseña cambiada.'}}
 let conecta=false;
-async function nube(){if(col||conecta)return;conecta=true;try{if(!window.claude?.use)return;const[db,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!u)return;const id=await u.id();if(!id)return;
-  const c=db.collection('data/users/'+id),s=await c.get();if(s.metadata?.fromCache&&!s.docs.length)return;const rem={};s.docs.forEach(d=>rem[d.id]=d.data());const R=limpio(rem);let ch=false;
+async function nube(){if(col||conecta)return;conecta=true;try{let c,fc;if(WEB){if(!sb||!uid)return;c=supaCol();fc=supaFotos()}else{if(!window.claude?.use)return;const[db,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!u)return;const id=await u.id();if(!id)return;c=db.collection('data/users/'+id);fc=db.doc('data/users/'+id+'/fotos').collection('img')}
+  const yo=uid,s=await c.get();if(uid!==yo)return;if(s.metadata?.fromCache&&!s.docs.length)return;const rem={};s.docs.forEach(d=>rem[d.id]=d.data());const R=limpio(rem);let ch=false;
   for(const k in R)if(!items[k]||R[k].t>items[k].t){items[k]=R[k];ch=true}
   for(const k in items)if(!R[k]||items[k].t>R[k].t)pend.add(k);
-  col=c;FC=db.doc('data/users/'+id+'/fotos').collection('img');local();if(ch){if(!document.activeElement?.matches('input,textarea')){elige();todo()}}
-  $('nube').textContent='Guardado en este móvil y en tu cuenta de Claude.';if(pend.size)flush();subeFotos().then(galeria)}catch(e){$('nube').textContent='Guardado en este móvil. No se pudo conectar con la cuenta; se reintentará al volver a abrir.'}finally{conecta=false}}
+  col=c;FC=fc;local();if(ch){if(!document.activeElement?.matches('input,textarea')){elige();todo()}}
+  $('nube').textContent='Guardado en este móvil y '+CTA;if(pend.size)flush();subeFotos().then(galeria)}catch(e){$('nube').textContent='Guardado en este móvil. No se pudo conectar con la cuenta; se reintentará al volver a abrir.'}finally{conecta=false}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){nube();if(pend.size)flush()}else if(pend.size)flush()});
 
 /* ---------- cálculo ---------- */
@@ -316,7 +350,7 @@ $('vno').onclick=()=>{put('state',{...st(),vuelta:sesiones().at(-1)[1].f});pinta
 
 /* ---------- fotos ---------- */
 const POSE=['Frente','Perfil','Espalda'];let pose='Frente',fa=null,fb=null,FC=null,idb;
-const abre=()=>idb??=new Promise((ok,no)=>{const q=indexedDB.open('bombero-fotos',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const abre=()=>idb??=new Promise((ok,no)=>{const q=indexedDB.open('bombero-fotos'+(uid?'-'+uid:''),1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
 const loc=async(m,...a)=>{const d=await abre();return new Promise((ok,no)=>{const q=d.transaction('f',m==='get'?'readonly':'readwrite').objectStore('f')[m](...a);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})};
 const FOT=/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
 const fotos=()=>Object.entries(items).filter(([k,v])=>k[0]==='p'&&!v.del&&v.v===pose).sort((a,b)=>String(a[1].f).localeCompare(String(b[1].f))||a[0].localeCompare(b[0]));
@@ -374,7 +408,7 @@ $('rest').onclick=()=>{try{const o=limpio(JSON.parse($('rest-o').value));if(!Obj
 function ruta(){let v=location.hash.slice(1);if(!$('v-'+v))v='hoy';for(const x of['hoy','plan','progreso','consejos'])$('v-'+x).hidden=x!==v;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
 addEventListener('hashchange',ruta);
 function todo(){pinta();plan();ciclos();galeria();marcas();medidas();graf()}
-elige();todo();ruta();nube();
+if(WEB)arranca();else{elige();todo();ruta();nube()}
 }
 </script>
 </body></html>

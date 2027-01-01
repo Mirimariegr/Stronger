@@ -1,28 +1,35 @@
 # Cuerpo de bombero
 
-App de entrenamiento para definir y ganar músculo, sin fecha de fin: las semanas siguen contando (13, 14, 15...) y cada 12 sube la carga. Un solo archivo, `index.html`, sin compilación ni dependencias (solo las tipografías de Google Fonts).
+App de entrenamiento para definir y ganar músculo, sin fecha de fin: las semanas siguen contando (13, 14, 15...) y cada 12 sube la carga. Web estática, sin compilación. Login, base de datos y fotos en Supabase.
 
-## Qué hace
+## Puesta en marcha
 
-- Calcula los pesos a partir de las marcas y registra series, con cronómetro de descanso.
-- Cada 12 semanas mide la fuerza, sube las marcas, renueva accesorios y deja elegir objetivo: definir, ganar músculo o mantener.
-- Guarda peso, cintura y fotos (frente, perfil, espalda) para comparar antes y ahora.
+1. **Supabase, base de datos.** Crea un proyecto. En *SQL Editor* pega todo `supabase/instalar.sql` y pulsa *Run*.
+2. **Supabase, usuario.** En *Authentication > Users > Add user > Create new user* pon correo y contraseña y marca *Auto Confirm User*. En *Authentication > Sign In / Providers* desactiva *Allow new users to sign up*: así nadie más puede registrarse.
+3. **Claves.** En *Settings > API Keys* copia la clave *publishable*, y la URL del proyecto. Ponlas en `config.js`. La clave *secret* nunca va aquí.
+4. **Publicar.** En Vercel: *Add New > Project*, importa este repositorio, *Framework Preset: Other*, sin comando de build, *Deploy*. Cada cambio en `main` se publica solo.
 
-## Datos
+## Datos y permisos
 
-| Dónde se abre | Dónde se guarda |
-| --- | --- |
-| Como artifact de Claude | Base de datos del artifact, en el espacio privado de cada usuario, más copia local |
-| En cualquier otro sitio | Solo en el navegador (`localStorage` y, para las fotos, IndexedDB) |
+- Tabla `public.registros`: una fila por elemento (`state`, sesiones `c1w1d0`, medidas `m2027-01-01`, fichas de foto `p...`). Las reglas RLS solo dejan leer y escribir las filas propias.
+- Almacén privado `fotos`: `<id de usuario>/<foto>.jpg`, JPEG de menos de 1 MB. Mismas reglas.
+- El navegador guarda una copia para entrenar sin cobertura y sube los cambios al volver. Al cerrar sesión se borra.
 
-Rutas en la base de datos, todas bajo `data/users/<id>/`:
+## Contraseña olvidada
 
-- `state`: marcas, objetivo, ciclo actual e historial de ciclos
-- `c<ciclo>w<semana>d<día>`: una sesión
-- `m<fecha>`: peso y cintura de un día
-- `p<marca de tiempo>`: ficha de una foto (fecha, postura)
-- `fotos/img/p<marca de tiempo>`: la imagen, reducida a JPEG de menos de 180 KB
+El correo incluido en Supabase solo envía a miembros del proyecto, así que la app no ofrece recuperación por correo. La cambia quien administra, en *SQL Editor*:
 
-Este repositorio solo contiene código: ningún dato personal ni foto.
+```sql
+update auth.users
+set encrypted_password = extensions.crypt('CONTRASEÑA-NUEVA', extensions.gen_salt('bf'))
+where email = 'correo@ejemplo.com';
+```
 
-`marcas.js` (opcional, fuera del repositorio) define `window.MARCAS` con peso, altura, objetivo y marcas de partida. Sin él, la app usa valores de ejemplo.
+Desde la app, con la sesión abierta, se cambia en *Progreso > Tu cuenta*.
+
+## Archivos
+
+- `index.html`: la app. Sin `config.js` funciona también como artifact de Claude, con su propia base de datos.
+- `config.js`: URL y clave pública de Supabase.
+- `vendor/supabase.js`: supabase-js 2.121.0 (licencia MIT).
+- `marcas.js`: opcional y fuera del repositorio, marcas de partida.
