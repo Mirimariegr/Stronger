@@ -232,9 +232,9 @@ async function flush(){if(!col||busy)return;busy=true;
 /* ---------- Supabase: misma forma que la base de datos de Claude ---------- */
 const mal=x=>{if(x.error)throw x.error;return x.data};
 const supaCol=()=>{const u=uid;return{
- doc:id=>({set:async d=>{mal(await sb.from('registros').upsert({user_id:u,id,datos:d,t:d.t}))}}),
- get:async()=>{const docs=[];for(let i=0;;i+=1000){const a=mal(await sb.from('registros').select('id,datos').order('id').range(i,i+999));a.forEach(q=>docs.push({id:q.id,data:()=>q.datos}));if(a.length<1000)return{docs}}}}};
-const supaFotos=()=>{const u=uid,B=sb.storage.from('fotos');return{doc:k=>{const f=u+'/'+k+'.jpg';return{
+ doc:id=>({set:async d=>{mal(await sb.from('stronger_registros').upsert({user_id:u,id,datos:d,t:d.t}))}}),
+ get:async()=>{const docs=[];for(let i=0;;i+=1000){const a=mal(await sb.from('stronger_registros').select('id,datos').order('id').range(i,i+999));a.forEach(q=>docs.push({id:q.id,data:()=>q.datos}));if(a.length<1000)return{docs}}}}};
+const supaFotos=()=>{const u=uid,B=sb.storage.from('stronger-fotos');return{doc:k=>{const f=u+'/'+k+'.jpg';return{
  get:async()=>{const{data}=await B.download(f);if(!data)return{exists:false};const img=await new Promise((ok,no)=>{const l=new FileReader();l.onload=()=>ok(l.result);l.onerror=no;l.readAsDataURL(data)});return{exists:true,data:()=>({img})}},
  set:async({img})=>{const b=Uint8Array.from(atob(img.split(',')[1]),c=>c.charCodeAt(0));mal(await B.upload(f,new Blob([b],{type:'image/jpeg'}),{contentType:'image/jpeg',upsert:true}))},
  delete:async()=>{mal(await B.remove([f]))}}}}};
