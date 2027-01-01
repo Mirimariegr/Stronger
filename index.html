@@ -126,6 +126,7 @@ nav a[aria-current]{border-color:var(--red)}
 <div id="crono" hidden><div class="in"><span class="big" id="ct"></span><button id="c30">+30 s</button><button id="cx">Quitar</button></div></div>
 <nav aria-label="Secciones"><div><a href="#hoy">Entrenar</a><a href="#plan">Plan</a><a href="#progreso">Progreso</a><a href="#consejos">Consejos</a></div></nav>
 
+<script src="marcas.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -206,6 +207,7 @@ const KEY='bombero-v1';let items={};
 const limpio=o=>{const r={};if(o&&typeof o==='object')for(const k in o)if(/^(state|c\d+w\d+d\d|m\d{4}-\d\d-\d\d|p\d+)$/.test(k)&&o[k]&&typeof o[k]==='object')r[k]={...o[k],t:+o[k].t||0};return r};
 try{items=limpio(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 const def={t:0,dias:5,foco:'definir',ciclo:1,hist:[],bw:85,alt:null,ej:true,mk:Object.fromEntries(Object.entries(LEV).map(([k,v])=>[k,[v[1],v[2]]]))};
+Object.assign(def,window.MARCAS||{});
 const st=()=>{const s=items.state||{};return{...def,...s,mk:{...def.mk,...(s.mk||{})}}};
 let col=null,pend=new Set(),busy=false,tm;
 const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){$('nube').textContent='Este navegador no deja guardar datos. Copia tus registros antes de cerrar.'}};

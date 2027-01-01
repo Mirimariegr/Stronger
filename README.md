@@ -24,3 +24,5 @@ Rutas en la base de datos, todas bajo `data/users/<id>/`:
 - `fotos/img/p<marca de tiempo>`: la imagen, reducida a JPEG de menos de 180 KB
 
 Este repositorio solo contiene código: ningún dato personal ni foto.
+
+`marcas.js` (opcional, fuera del repositorio) define `window.MARCAS` con peso, altura, objetivo y marcas de partida. Sin él, la app usa valores de ejemplo.
